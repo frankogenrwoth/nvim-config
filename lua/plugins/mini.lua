@@ -5,7 +5,7 @@ return { -- Collection of various small independent plugins/modules
 		-- Better Around/Inside textobjects
 		--
 		-- Examples:
-		print("Examples:")
+		-- print("Examples:")
 		--  - va)  - [V]isually select [A]round [)]paren
 		--  - yinq - [Y]ank [I]nside [N]ext [Q]uote
 		--  - ci'  - [C]hange [I]nside [']quote

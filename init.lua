@@ -30,6 +30,10 @@ vim.g.have_nerd_font = true
 
 vim.opt.laststatus = 2
 
+-- set neotree as the default editor
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
 -- Enable break indent
 vim.o.breakindent = true
 
@@ -47,7 +51,7 @@ vim.keymap.set("n", "E", "$")
 -- expand on a floating window for error display or warning
 vim.keymap.set("n", "gl", vim.diagnostic.open_float)
 vim.keymap.set("n", "[l", vim.diagnostic.goto_prev)
-vim.keymap.set("n", "]l", vim.diagnostic.goto_next)
+vim.keymap.set("n", "]d", vim.diagnostic.goto_next)
 
 -- Keep signcolumn on by default
 vim.o.signcolumn = "yes"
@@ -117,7 +121,6 @@ rtp:prepend(lazypath)
 
 require("lazy").setup({
 	spec = {
-		-- import your plugins folder
 		{ import = "plugins" },
 	},
 	defaults = {
