@@ -81,6 +81,11 @@ vim.o.scrolloff = 10
 -- if performing an operation that would fail due to unsaved changes in the buffer (like `:q`),
 vim.o.confirm = true
 
+-- folding settings
+vim.opt.foldmethod = "expr"
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldlevel = 99
+
 -- Diagnostic Config & Keymaps
 vim.diagnostic.config({
 	update_in_insert = false,
@@ -104,6 +109,25 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
 	callback = function()
 		vim.hl.on_yank()
+	end,
+})
+
+-- when using python i want to comment the selection using the key '\'
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "python",
+	callback = function()
+		-- when in visual mode, pressing '\' will comment the selection by adding '#' at the beginning of each line
+		vim.keymap.set("v", "\\", ":norm _I# <CR>", { silent = true, buffer = true })
+
+		-- in normal mode that should comment the current line when i double press the key in a short time
+		vim.keymap.set("n", "\\", function()
+			local last_time = vim.b.last_backslash_time or 0
+			local current_time = vim.loop.hrtime() / 1e9 -- convert to seconds
+			if current_time - last_time < 0.5 then -- if the time difference is less than 0.5 seconds
+				vim.cmd("norm! I# ") -- comment the current line
+			end
+			vim.b.last_backslash_time = current_time -- update the last time
+		end, { silent = true, buffer = true })
 	end,
 })
 
